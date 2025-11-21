@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Your Personal Task Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="task.css">
+    <script src="task.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Authentication Section -->
+        <div class="auth-section" id="auth-section">
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="login-tab">Login</button>
+                <button class="auth-tab" id="signup-tab">Sign Up</button>
+            </div>
+            
+            <div class="auth-form active" id="login-form">
+                <h2>Welcome Back</h2>
+                
+                <div class="social-auth">
+                    <div class="social-btn google">
+                        <i class="fab fa-google"></i>
+                        <span>Google</span>
+                    </div>
+                    <div class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Facebook</span>
+                    </div>
+                </div>
+                
+                <div class="divider">or</div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="Email Address" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    
+                    <button type="submit">Login</button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 20px; color: var(--gray);">
+                    Don't have an account? <a href="#" id="switch-to-signup" style="color: var(--primary); text-decoration: none;">Sign up</a>
+                </p>
+            </div>
+            
+            <div class="auth-form" id="signup-form">
+                <h2>Create Account</h2>
+                
+                <div class="social-auth">
+                    <div class="social-btn google">
+                        <i class="fab fa-google"></i>
+                        <span>Google</span>
+                    </div>
+                    <div class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Facebook</span>
+                    </div>
+                </div>
+                
+                <div class="divider">or</div>
+                
+                <div class="profile-picture-section">
+                    <div class="profile-preview" id="signup-profile-preview">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <label for="profile-picture-input" class="profile-upload-btn">
+                        <i class="fas fa-camera"></i> Upload Photo
+                    </label>
+                    <input type="file" id="profile-picture-input" accept="image/*">
+                </div>
+                
+                <form id="signupForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signup-name" placeholder="Full Name" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signup-email" placeholder="Email Address" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+                    </div>
+                    
+                    <button type="submit">Sign Up</button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 20px; color: var(--gray);">
+                    Already have an account? <a href="#" id="switch-to-login" style="color: var(--primary); text-decoration: none;">Login</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- App Section -->
+        <div class="app-section" id="app-section">
+            <header>
+                <div class="user-info">
+                    <div class="user-details" id="user-profile-btn">
+                        <div class="user-avatar" id="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="user-name">User Name</span>
+                    </div>
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <h1><i class="fas fa-tasks"></i> TaskFlow</h1>
+                <p class="subtitle">Organize your tasks efficiently</p>
+            </header>
+            
+            <div class="input-section">
+                <input type="text" id="task-input" placeholder="Add a new task...">
+                <button id="add-btn"><i class="fas fa-plus"></i> Add Task</button>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Tasks</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            
+            <div class="stats">
+                <span id="total-tasks">Total: 0 tasks</span>
+                <span id="completed-tasks">Completed: 0</span>
+            </div>
+            
+            <div class="task-list" id="task-list">
+                <!-- Tasks will be added here dynamically -->
+                <div class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>No tasks yet. Add a task to get started!</p>
+                </div>
+            </div>
+            
+            <div class="clear-section">
+                <button id="clear-completed">Clear Completed Tasks</button>
+            </div>
+            
+            <footer>
+                <p>Your tasks are saved automatically • TaskFlow v2.0</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Profile</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            
+            <div class="profile-picture-section">
+                <div class="modal-profile-preview" id="modal-profile-preview">
+                    <i class="fas fa-user"></i>
+                </div>
+                <label for="modal-profile-picture-input" class="profile-upload-btn">
+                    <i class="fas fa-camera"></i> Change Photo
+                </label>
+                <input type="file" id="modal-profile-picture-input" accept="image/*">
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="modal-user-name" placeholder="Full Name">
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="modal-user-email" placeholder="Email Address" readonly>
+            </div>
+            
+            <button id="save-profile-btn">Save Changes</button>
+        </div>
+    </div>
+</body>
+</html>
